@@ -11,3 +11,5 @@
 | ciudad    | texto  | ciudad de la venta                                |
 | cantidad  | number | detalle de la cantidad de la venta                |
 | precio    | number | valor unitario del producto                       |
+
+en los datos, a las ciudades se les borró la tilde, ya que .trim() y .toLowerCase() normaliza espacios y mayusculas, pero no tildes

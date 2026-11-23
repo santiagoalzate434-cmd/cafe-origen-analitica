@@ -1,7 +1,12 @@
 const ventas = require('./datos.js');
-const {valorVenta, totalVendido, ventaMayor, ticketPromedio} = require('./analitica.js');
+const {valorVenta, totalVendido, ventaMayor, ticketPromedio, ventasPorCiudad} = require('./analitica.js');
 
-console.log("El ticket promedio es de: $", ticketPromedio(ventas));
+
+
+
+
+console.log("las ventas en la ciudad de medellin son: $",ventasPorCiudad(ventas, "bogotá"))
+//console.log("El ticket promedio es de: $", Math.round(ticketPromedio(ventas)));
 //console.log("esta es la mayor venta: ", ventaMayor(ventas))
 
 //console.log(valorVenta(ventas[0]));

@@ -44,4 +44,16 @@ function ticketPromedio(ventas){
     return total/validas
 }
 
-module.exports = { valorVenta, totalVendido, unidadesVendidas, ventaMayor, ticketPromedio};
+function ventasPorCiudad(ventas, ciudad){
+    let total = 0;
+    const buscada = ciudad.trim().toLowerCase();
+
+    for(const venta of ventas){
+        if(venta.ciudad.trim().toLowerCase() === buscada ){
+            total+=valorVenta(venta)
+        } 
+    }
+        return total;
+}
+
+module.exports = { valorVenta, totalVendido, unidadesVendidas, ventaMayor, ticketPromedio, ventasPorCiudad};
