@@ -56,4 +56,25 @@ function ventasPorCiudad(ventas, ciudad){
         return total;
 }
 
-module.exports = { valorVenta, totalVendido, unidadesVendidas, ventaMayor, ticketPromedio, ventasPorCiudad};
+function totalVendidoM(ventas){
+    return ventas.reduce((total,venta)=> total +=  valorVenta(venta), 0);
+}
+
+function unidadesVendidasM(ventas){
+    return ventas.reduce((total,venta)=>total += venta.cantidad,0);
+}
+
+function ventasPorCiudadM(ventas,ciudad){
+
+    let buscada = ciudad.trim().toLowerCase();  
+    return ventas 
+
+    .filter(venta => venta.ciudad.trim().toLowerCase() === buscada)
+    .reduce((total,venta) => total += valorVenta(venta),0);
+
+}
+
+
+
+
+module.exports = { valorVenta, totalVendido, unidadesVendidas, ventaMayor, ticketPromedio, ventasPorCiudad, totalVendidoM, unidadesVendidasM,ventasPorCiudadM};

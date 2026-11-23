@@ -1,8 +1,13 @@
-const {valorVenta, totalVendido, ventaMayor, ticketPromedio, ventasPorCiudad,unidadesVendidas} = require('./analitica.js')
+const {valorVenta, totalVendido, ventaMayor, ticketPromedio, ventasPorCiudad,unidadesVendidas, totalVendidoM, unidadesVendidasM, ventasPorCiudadM} =require('./analitica.js')
 const ventas = require('./datos.js')
 
 const unaVenta = [ventas[0]]
 const vacio = []
+
+console.log("total vendido con array method:",totalVendidoM(ventas));
+console.log("total unidades vendidas array method:", unidadesVendidasM(ventas));
+console.log("total ventas por ciudad array method:", ventasPorCiudadM(ventas,"bogotá"))
+
 
 console.log("totalVendido completo:", totalVendido(ventas));
 console.log("totalVendido una venta:", totalVendido(unaVenta));
