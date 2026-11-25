@@ -1,3 +1,5 @@
+const ventas = require("./datos");
+
 function valorVenta(venta){
     return venta.cantidad * venta.precio
 }
@@ -74,7 +76,88 @@ function ventasPorCiudadM(ventas,ciudad){
 
 }
 
+function totalPorCiudad(ventas){
+    const conteo = {}
+    for(const venta of ventas){
+        const ciudad = venta.ciudad.trim().toLowerCase()
+        if(conteo[ciudad]===undefined){
+            conteo[ciudad] = 0
+        }
+        conteo[ciudad] += valorVenta(venta)
+    }
+    return conteo
+
+}
+
+function totalPorCiudadM(ventas){
+    return ventas.reduce((conteo,venta) =>{
+        const ciudad = venta.ciudad.trim().toLowerCase();
+        conteo[ciudad] = (conteo[ciudad] || 0) + valorVenta(venta);
+        return conteo;
+    }, {});
+}
+
+function unidadesPorProductoM(ventas){
+    return ventas.reduce((unidades, venta) => {
+        const producto = venta.producto.trim().toLowerCase();
+        unidades[producto] = (unidades[producto] || 0) + venta.cantidad
+        return unidades;
+    },{});
+}
+
+function topProductosPorValorM(ventas, k){
+    const valores = ventas.reduce((acc,venta) =>{
+        const producto = venta.producto.trim().toLowerCase()
+        acc[producto] = (acc[producto] || 0) + valorVenta(venta);
+        return acc;
+    },{})
+
+    return Object.entries(valores)
+    .sort((a,b) => b[1] - a[1])
+    .slice(0,k)
+
+}
+  
+
+ console.log(topProductosPorValorM(ventas,10))
+
+module.exports = { valorVenta, totalVendido, unidadesVendidas, ventaMayor, ticketPromedio, ventasPorCiudad, totalVendidoM, unidadesVendidasM,ventasPorCiudadM, totalPorCiudad, totalPorCiudadM};
 
 
+const caja = {manzanas: 3};
 
-module.exports = { valorVenta, totalVendido, unidadesVendidas, ventaMayor, ticketPromedio, ventasPorCiudad, totalVendidoM, unidadesVendidasM,ventasPorCiudadM};
+const usuario1 = {
+    nombre: "carolina",
+    edad: 28,
+    activo: true,
+};
+usuario1.correo = "carolina@gmail";
+
+const nombre = "ana"
+const edad = 15
+const usuario2 = {nombre, edad}
+usuario2.correo="hola"
+
+
+const persona ={};
+const claveDinamica = "ciudad"
+persona[claveDinamica] = "medellin"
+persona["rol principal"] = "editor"; 
+
+//Object.hasOwn(usuario1, "nombre")
+
+const frutas = ["pera","manzana","pera","uva", "pera"]
+
+function contarFrutas(lista){
+    const conteo = {}
+    
+    for(const fruta of lista){
+        if (conteo[fruta] === undefined){
+            conteo[fruta] = 0
+        }
+        conteo[fruta] +=1
+    }
+    return conteo;
+};
+
+//console.log(Object.entries(usuario1))
