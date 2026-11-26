@@ -117,11 +117,22 @@ function topProductosPorValorM(ventas, k){
     .slice(0,k)
 
 }
-  
 
- console.log(topProductosPorValorM(ventas,10))
+function ventasDelDia(ventas, fecha) {
+    const buscada = fecha.trim();
+    const delDia = ventas.filter(venta => venta.fecha.trim() === buscada);
+    return {
+        fecha: buscada,
+        ventas: delDia.length,
+        unidades: unidadesVendidas(delDia),
+        total: totalVendido(delDia),
+        ticketPromedio: ticketPromedio(delDia)
+    };
+}
 
-module.exports = { valorVenta, totalVendido, unidadesVendidas, ventaMayor, ticketPromedio, ventasPorCiudad, totalVendidoM, unidadesVendidasM,ventasPorCiudadM, totalPorCiudad, totalPorCiudadM};
+ //console.log(topProductosPorValorM(ventas,10))
+
+module.exports = { valorVenta, totalVendido, unidadesVendidas, ventaMayor, ticketPromedio, ventasPorCiudad, totalVendidoM, unidadesVendidasM,ventasPorCiudadM, totalPorCiudad, totalPorCiudadM,unidadesPorProductoM, topProductosPorValorM, ventasDelDia};
 
 
 const caja = {manzanas: 3};
